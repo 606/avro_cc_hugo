@@ -1,0 +1,11 @@
+{{ if .Params.showDraftBanner }}
+<div class="draft-banner">
+  <strong>Draft</strong> — This page is a work in progress and may be incomplete.
+</div>
+{{ end }}
+
+{{ if .Params.obsolete }}
+<div class="obsolete-banner">
+  <strong>Obsolete</strong> — This page describes an outdated topic and may no longer be relevant.
+</div>
+{{ end }}

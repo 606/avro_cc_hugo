@@ -1,0 +1,20 @@
+---
+title: "IProgress<T>"
+aliases: ["IProgress<T>"]
+description:
+date: 2026-02-15
+lastmod: 2026-02-15
+bookToC: true
+draft: false
+showDraftBanner: true
+obsolete: false
+---
+**IProgress<T>** is
+
+## Key Concepts
+
+-
+
+## See Also
+
+-

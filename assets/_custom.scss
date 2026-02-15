@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Source+Sans+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+:root {
+  --font-size: 16px;
+}
+
+body {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Schibsted Grotesk", sans-serif;
+}
+
+code, pre {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+// Manual dark/light toggle overrides (take priority over @media prefers-color-scheme)
+[data-theme="light"]:root {
+  --body-background: #faf8f8;
+  --body-background-tint: none;
+  --body-font-color: #4e4e4e;
+  --color-link: #284b63;
+  --color-visited-link: #84a59d;
+  --icon-filter: none;
+  --gray-100: #f5f5f5;
+  --gray-200: #e5e5e5;
+  --gray-500: #b8b8b8;
+}
+
+[data-theme="dark"]:root {
+  --body-background: #161618;
+  --body-background-tint: none;
+  --body-font-color: #d4d4d4;
+  --color-link: #7b97aa;
+  --color-visited-link: #84a59d;
+  --icon-filter: brightness(0) invert(1);
+  --gray-100: #2a2a2c;
+  --gray-200: #393639;
+  --gray-500: #646464;
+}
+
+// Theme toggle button
+.book-theme-toggle {
+  padding: 0.5rem 0;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--gray-200);
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    background: none;
+    border: none;
+    color: var(--body-font-color);
+    cursor: pointer;
+    padding: 0.25rem 0;
+    font-size: var(--font-size-smaller);
+    opacity: 0.7;
+    transition: opacity 0.15s;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    svg {
+      display: none;
+    }
+  }
+}
+
+// Sidebar scrollbar — thin, hidden by default, appears on hover
+.book-menu .book-menu-content {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:hover {
+    scrollbar-color: var(--gray-500) transparent;
+  }
+
+  // Webkit (Chrome, Safari, Edge)
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background: var(--gray-500);
+  }
+}
+
+// Fix code blocks overflowing page width — flex child needs min-width: 0
+.book-page {
+  min-width: 0;
+}
+
+.markdown {
+  max-width: 100%;
+  overflow-wrap: break-word;
+
+  pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .highlight {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+// Sidebar deep nesting — small indent, truncate with ellipsis
+.book-menu nav ul ul {
+  padding-inline-start: 0.75em;
+}
+
+.book-menu nav a,
+.book-menu nav label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Cap indentation after level 6 — no more indent for deeper levels
+.book-menu nav ul ul ul ul ul ul ul {
+  padding-inline-start: 0;
+}
+
+// Show full text on hover via tooltip
+.book-menu nav a[href],
+.book-menu nav label {
+  &:hover {
+    white-space: normal;
+    overflow: visible;
+  }
+}
+
+// Draft banner
+.draft-banner {
+  background: rgba(255, 242, 54, 0.15);
+  border-left: 4px solid #f59e42;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-smaller);
+}
+
+// Obsolete banner
+.obsolete-banner {
+  background: rgba(216, 71, 71, 0.1);
+  border-left: 4px solid #d84747;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-smaller);
+}

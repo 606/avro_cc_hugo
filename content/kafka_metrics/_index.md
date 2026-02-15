@@ -1,0 +1,20 @@
+---
+title: "Kafka Metrics"
+aliases: ["Kafka Metrics"]
+description:
+date: 2026-02-15
+lastmod: 2026-02-15
+bookToC: true
+draft: false
+showDraftBanner: true
+obsolete: false
+---
+**Kafka Metrics** is
+
+## Key Concepts
+
+-
+
+## See Also
+
+-

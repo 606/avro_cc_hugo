@@ -1,0 +1,39 @@
+baseURL = 'https://dev.avro.cc/'
+languageCode = 'en-us'
+title = 'dev.avro.cc'
+theme = 'hugo-book'
+
+disablePathToLower = true
+enableGitInfo = true
+
+[params]
+  # Theme 'auto' switches between dark and light modes based on browser/os preferences
+  BookTheme = 'auto'
+
+  # Root page to render child pages as menu. '*' renders all sections.
+  BookSection = '*'
+
+  # Table of contents on right side
+  BookToC = true
+
+  # Enable search
+  BookSearch = true
+
+  BookDateFormat = 'January 2, 2006'
+
+  # Disable comments
+  BookComments = false
+
+  # Enable portable links (resolve markdown links to Hugo pages)
+  BookPortableLinks = 'warning'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+
+[markup.highlight]
+  style = 'github-dark'
+  lineNos = false
